@@ -1,0 +1,13 @@
+const express = require('express')
+const cors =require('cors')
+const dotenv =require('dotenv')
+const Mongodb =require('./src/main/config/Db')
+const  router = require('./src/main/router/Auth')
+const app = express()
+dotenv.config()
+Mongodb()
+app.use(cors())
+app.use(express.json())
+app.use('/api',router)
+app.listen(process.env.PORT)
+
